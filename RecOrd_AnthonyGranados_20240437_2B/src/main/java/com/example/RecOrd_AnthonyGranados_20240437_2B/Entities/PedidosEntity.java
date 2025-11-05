@@ -1,6 +1,7 @@
 package com.example.RecOrd_AnthonyGranados_20240437_2B.Entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,16 +18,19 @@ public class PedidosEntity {
     @Column(name = "PEDIDO_ID")
     private Long pedidoId;
 
+    @NotBlank
     @Column(name = "CANTIDAD")
     private Long cantidad;
 
-
+    @NotBlank
     @Column(name = "FECHA_PEDIDO")
     private Date fechaPedido;
 
+    @NotBlank
     @Column(name = "ESTADO")
     private String estado;
 
+    @NotBlank
     @Column(name = "TOTAL")
     private Double total;
 

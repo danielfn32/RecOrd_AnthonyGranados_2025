@@ -24,7 +24,7 @@ public class PedidosController {
     @Autowired
     private PedidosService service;
 
-    // ✅ Obtener todos los pedidos
+
     @GetMapping("/getAllPedidos")
     public ResponseEntity<?> getAllPedidos() {
         try {
@@ -44,7 +44,7 @@ public class PedidosController {
         }
     }
 
-    // ✅ Crear un nuevo pedido
+
     @PostMapping("/newPedido")
     public ResponseEntity<Map<String, Object>> insertPedido(@Valid @RequestBody PedidosDTO json, HttpServletRequest request) {
         try {
@@ -70,7 +70,7 @@ public class PedidosController {
         }
     }
 
-    // ✅ Actualizar un pedido
+
     @PutMapping("/updatePedido/{id}")
     public ResponseEntity<?> updatePedido(
             @PathVariable Long id,
@@ -100,7 +100,7 @@ public class PedidosController {
         }
     }
 
-    // ✅ Eliminar un pedido
+
     @DeleteMapping("/deletePedido/{id}")
     public ResponseEntity<Map<String, Object>> deletePedido(@PathVariable Long id) {
         try {

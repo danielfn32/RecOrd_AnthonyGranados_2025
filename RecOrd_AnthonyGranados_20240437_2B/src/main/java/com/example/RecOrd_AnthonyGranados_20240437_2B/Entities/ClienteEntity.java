@@ -36,7 +36,7 @@ public class ClienteEntity {
     @Column(name = "ACTIVO")
     private String activo;
 
-    // Relación OneToMany con Pedido
+
     @OneToMany(mappedBy = "cliente")
     private List<PedidosEntity> pedidos;
 }

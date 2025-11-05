@@ -41,17 +41,14 @@ public class PedidosService {
         }
     }
 
-    // ✅ Insertar un nuevo pedido
+
     public PedidosDTO insert(@Valid PedidosDTO json) {
         if (json == null) {
             throw new IllegalArgumentException("La información del pedido no puede ser nula.");
         }
         try {
-            // Convertir de DTO → Entity antes de guardar
             PedidosEntity pedido = convertirAEntity(json);
-            // Guardar en la base de datos
             PedidosEntity guardado = repo.save(pedido);
-            // Convertir de nuevo Entity → DTO para devolver
             return convertirADTO(guardado);
         } catch (Exception e) {
             log.error("Error al registrar el pedido: {}", e.getMessage());
@@ -59,33 +56,30 @@ public class PedidosService {
         }
     }
 
-    // ✅ Actualizar un pedido existente
+
     public PedidosDTO update(Long id, @Valid PedidosDTO json) {
-        // Buscar el pedido existente (usa la entidad correcta)
         PedidosEntity existente = repo.findById(id)
                 .orElseThrow(() -> new RuntimeException("Pedido no encontrado."));
 
         try {
-            // Actualizar campos básicos
+
             existente.setCantidad(json.getCantidad());
             existente.setFechaPedido(json.getFechaPedido());
             existente.setEstado(json.getEstado());
             existente.setTotal(json.getTotal());
 
-            // Buscar entidades relacionadas
+
             ClienteEntity cliente = clienteRepo.findById(json.getClienteId())
                     .orElseThrow(() -> new RuntimeException("Cliente no encontrado."));
             ProductoEntity producto = productoRepo.findById(json.getProductoId())
                     .orElseThrow(() -> new RuntimeException("Producto no encontrado."));
 
-            // Establecer relaciones ManyToOne
+
             existente.setCliente(cliente);
             existente.setProducto(producto);
 
-            // Guardar cambios
             PedidosEntity actualizado = repo.save(existente);
 
-            // Convertir y devolver DTO actualizado
             return convertirADTO(actualizado);
 
         } catch (Exception e) {
@@ -95,8 +89,6 @@ public class PedidosService {
     }
 
 
-    // ✅ Eliminar un pedido
-    // ✅ Eliminar un pedido
     public boolean delete(Long id) {
         PedidosEntity pedido = repo.findById(id).orElse(null);
         if (pedido != null) {
@@ -108,7 +100,7 @@ public class PedidosService {
     }
 
 
-    // ✅ Conversión ENTITY → DTO
+
     private PedidosDTO convertirADTO(PedidosEntity entity) {
         PedidosDTO dto = new PedidosDTO();
         dto.setPedidoId(entity.getPedidoId());
@@ -121,7 +113,7 @@ public class PedidosService {
         return dto;
     }
 
-    // ✅ Conversión DTO → ENTITY
+
     private PedidosEntity convertirAEntity(PedidosDTO dto) {
         PedidosEntity entity = new PedidosEntity();
         entity.setCantidad(dto.getCantidad());

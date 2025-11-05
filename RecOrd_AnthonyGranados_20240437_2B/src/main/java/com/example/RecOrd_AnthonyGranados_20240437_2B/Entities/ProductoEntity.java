@@ -1,6 +1,7 @@
 package com.example.RecOrd_AnthonyGranados_20240437_2B.Entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -19,25 +20,30 @@ public class ProductoEntity {
     @Column(name = "PRODUCTO_ID")
     private Long productoId;
 
-    @Column(name = "NOMBRE", nullable = false, length = 100)
+    @NotBlank
+    @Column(name = "NOMBRE")
     private String nombre;
 
-    @Column(name = "DESCRIPCION", length = 255)
+    @NotBlank
+    @Column(name = "DESCRIPCION")
     private String descripcion;
 
-    @Column(name = "PRECIO", nullable = false)
+    @NotBlank
+    @Column(name = "PRECIO")
     private Double precio;
 
-    @Column(name = "STOCK", nullable = false)
+
+    @NotBlank
+    @Column(name = "STOCK")
     private Integer stock;
 
-    @Column(name = "CATEGORIA", length = 50)
+    @NotBlank
+    @Column(name = "CATEGORIA")
     private String categoria;
 
     @Column(name = "FECHA_CREACION")
-    @Temporal(TemporalType.DATE)
     private Date fechaCreacion;
 
-    @OneToMany(mappedBy = "producto", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "producto")
     private List<PedidosEntity> pedidos;
 }

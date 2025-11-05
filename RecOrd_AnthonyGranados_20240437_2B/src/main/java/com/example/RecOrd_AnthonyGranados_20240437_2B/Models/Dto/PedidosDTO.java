@@ -27,7 +27,6 @@ public class PedidosDTO {
     private String estado;
 
     @NotNull(message = "El total no puede ser nulo.")
-    @PositiveOrZero(message = "El total debe ser un valor positivo o cero.")
     private Double total;
 
     @NotNull(message = "Debe especificarse el cliente.")
